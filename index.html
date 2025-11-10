@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Milk Pack Calculator</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      background: linear-gradient(135deg, #f5f7fa, #e4edf9);
+      padding-bottom: 80px; /* Make room for WebsiteOut counter */
+    }
+    .container {
+      background: white;
+      padding: 2rem;
+      border-radius: 16px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+      text-align: center;
+      max-width: 480px;
+      width: 92%;
+    }
+    .logo {
+      margin: 0 auto 1.2rem;
+      width: 80px;
+      height: 80px;
+    }
+    h1 {
+      margin: 0.5rem 0 0.8rem;
+      color: #2c3e50;
+      font-size: 1.6rem;
+    }
+    p {
+      color: #555;
+      margin-bottom: 1.2rem;
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+    input {
+      padding: 0.65rem;
+      font-size: 1.1rem;
+      width: 100%;
+      margin-bottom: 1rem;
+      box-sizing: border-box;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      text-align: center;
+    }
+    button {
+      padding: 0.7rem 1.5rem;
+      font-size: 1.05rem;
+      background: linear-gradient(to right, #2ecc71, #27ae60);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: transform 0.15s, opacity 0.15s;
+    }
+    button:hover {
+      opacity: 0.95;
+      transform: translateY(-2px);
+    }
+    #result {
+      margin-top: 1.5rem;
+      font-size: 1.35rem;
+      font-weight: bold;
+      min-height: 28px;
+      color: #27ae60;
+    }
+    .footer {
+      margin-top: 1rem;
+      font-size: 0.85rem;
+      color: #7f8c8d;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Milk Bottle SVG Logo -->
+    <svg class="logo" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <path d="M30,25 L70,25 L75,40 L25,40 Z" fill="#e0e0e0" stroke="#bbb" stroke-width="2"/>
+      <path d="M25,40 L20,90 L80,90 L75,40" fill="#ffffff" stroke="#bbb" stroke-width="2"/>
+      <ellipse cx="50" cy="25" rx="20" ry="8" fill="#f0f0f0" stroke="#bbb" stroke-width="2"/>
+      <path d="M35,30 L65,30" stroke="#ccc" stroke-width="1"/>
+    </svg>
+
+    <h1>Milk Pack Calculator</h1>
+    <p>Each pack = 24 bottles.<br>
+       Within 10 of next pack? → “N packs − X”<br>
+       Otherwise → “N packs + X”</p>
+    
+    <input type="number" id="bottles" placeholder="Enter number of bottles needed" min="0" />
+    <br />
+    <button onclick="calculate()">Calculate</button>
+    
+    <div id="result"></div>
+
+    <div class="footer">
+      Made by Dazzza
+    </div>
+  </div>
+
+  <!-- WebsiteOut.com Visitor Counter -->
+  <script type="text/javascript" src="https://counter.websiteout.com/js/4/6/0/0"></script>
+</body>
+</html>
