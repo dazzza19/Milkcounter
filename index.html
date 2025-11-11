@@ -12,26 +12,26 @@
       align-items: center;
       height: 100vh;
       margin: 0;
-      background: linear-gradient(135deg, #f5f7fa, #e4edf9);
+      background: linear-gradient(135deg, #f9fbfd, #eef5ff);
     }
     .container {
       background: white;
       padding: 2rem;
-      border-radius: 16px;
-      box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+      border-radius: 18px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.1);
       text-align: center;
-      max-width: 480px;
+      max-width: 500px;
       width: 92%;
     }
     .logo {
       margin: 0 auto 1.2rem;
-      width: 80px;
-      height: 80px;
+      width: 85px;
+      height: 85px;
     }
     h1 {
       margin: 0.5rem 0 0.8rem;
       color: #2c3e50;
-      font-size: 1.6rem;
+      font-size: 1.7rem;
     }
     p {
       color: #555;
@@ -40,39 +40,70 @@
       line-height: 1.5;
     }
     input {
-      padding: 0.65rem;
-      font-size: 1.1rem;
+      padding: 0.7rem;
+      font-size: 1.15rem;
       width: 100%;
-      margin-bottom: 1rem;
+      margin-bottom: 1.1rem;
       box-sizing: border-box;
-      border: 1px solid #ccc;
-      border-radius: 8px;
+      border: 1px solid #d1d8e0;
+      border-radius: 10px;
       text-align: center;
+      font-weight: 600;
     }
     button {
-      padding: 0.7rem 1.5rem;
-      font-size: 1.05rem;
-      background: linear-gradient(to right, #2ecc71, #27ae60);
+      padding: 0.75rem 1.6rem;
+      font-size: 1.1rem;
+      background: linear-gradient(to right, #3498db, #2980b9);
       color: white;
       border: none;
-      border-radius: 8px;
+      border-radius: 10px;
       cursor: pointer;
-      transition: transform 0.15s, opacity 0.15s;
+      transition: all 0.2s;
+      font-weight: 600;
+      letter-spacing: 0.3px;
     }
     button:hover {
       opacity: 0.95;
       transform: translateY(-2px);
+      box-shadow: 0 4px 10px rgba(52, 152, 219, 0.3);
     }
     #result {
-      margin-top: 1.5rem;
-      font-size: 1.35rem;
+      margin-top: 1.7rem;
+      font-size: 1.9rem;
       font-weight: bold;
-      min-height: 28px;
-      color: #27ae60;
+      min-height: 50px;
+      line-height: 1.4;
+      padding: 0.5rem 0;
+    }
+    .packs {
+      color: #2c3e50;
+      font-weight: bold;
+    }
+    .operator {
+      font-weight: 900;
+      font-size: 1.9em;
+      display: inline-block;
+      vertical-align: middle;
+      padding: 0 0.25em;
+      line-height: 1;
+    }
+    .plus {
+      color: #e74c3c; /* Red */
+    }
+    .minus {
+      color: #3498db; /* Blue */
+    }
+    .extra-bottles.plus-bottles {
+      color: #c0392b; /* Deeper red */
+      font-weight: bold;
+    }
+    .extra-bottles.minus-bottles {
+      color: #2980b9; /* Deeper blue */
+      font-weight: bold;
     }
     .footer {
-      margin-top: 1rem;
-      font-size: 0.85rem;
+      margin-top: 1.3rem;
+      font-size: 0.88rem;
       color: #7f8c8d;
     }
   </style>
@@ -81,10 +112,10 @@
   <div class="container">
     <!-- Milk Bottle SVG Logo -->
     <svg class="logo" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-      <path d="M30,25 L70,25 L75,40 L25,40 Z" fill="#e0e0e0" stroke="#bbb" stroke-width="2"/>
-      <path d="M25,40 L20,90 L80,90 L75,40" fill="#ffffff" stroke="#bbb" stroke-width="2"/>
-      <ellipse cx="50" cy="25" rx="20" ry="8" fill="#f0f0f0" stroke="#bbb" stroke-width="2"/>
-      <path d="M35,30 L65,30" stroke="#ccc" stroke-width="1"/>
+      <path d="M30,25 L70,25 L75,40 L25,40 Z" fill="#f0f4ff" stroke="#a0bfe0" stroke-width="2"/>
+      <path d="M25,40 L20,90 L80,90 L75,40" fill="#ffffff" stroke="#a0bfe0" stroke-width="2"/>
+      <ellipse cx="50" cy="25" rx="20" ry="8" fill="#f9fbff" stroke="#a0bfe0" stroke-width="2"/>
+      <path d="M35,30 L65,30" stroke="#ccd9ea" stroke-width="1.5"/>
     </svg>
 
     <h1>Milk Pack Calculator</h1>
@@ -99,7 +130,7 @@
     <div id="result"></div>
 
     <div class="footer">
-      Made by Dazzza
+      Made by Darren Waters
     </div>
   </div>
 
@@ -109,7 +140,7 @@
       const resultDiv = document.getElementById('result');
 
       if (input === '' || isNaN(input) || input < 0) {
-        resultDiv.innerHTML = '<span style="color:#e74c3c">Please enter a valid number ≥ 0.</span>';
+        resultDiv.innerHTML = '<span style="color:#e74c3c; font-size: 1.5rem;">Please enter a valid number ≥ 0.</span>';
         return;
       }
 
@@ -117,7 +148,7 @@
       const PACK = 24;
 
       if (needed === 0) {
-        resultDiv.textContent = '0 bottles needed.';
+        resultDiv.innerHTML = '<span style="font-size: 1.5rem; color: #27ae60;">0 bottles needed.</span>';
         return;
       }
 
@@ -125,26 +156,31 @@
       const remainder = needed % PACK;
 
       if (remainder === 0) {
-        resultDiv.textContent = `${basePacks} pack${basePacks !== 1 ? 's' : ''}`;
+        const text = `<span class="packs">${basePacks} pack${basePacks !== 1 ? 's' : ''}</span>`;
+        resultDiv.innerHTML = `<span style="font-size: 1.9rem; font-weight: bold;">${text}</span>`;
         return;
       }
 
       const gapToNext = PACK - remainder;
 
-      let output = '';
+      let outputHTML = '';
 
       if (gapToNext <= 10) {
         const packsUsed = basePacks + 1;
-        output = `${packsUsed} pack${packsUsed !== 1 ? 's' : ''} − ${gapToNext} bottle${gapToNext !== 1 ? 's' : ''}`;
+        const packsText = `<span class="packs">${packsUsed} pack${packsUsed !== 1 ? 's' : ''}</span>`;
+        const bottlesText = `<span class="extra-bottles minus-bottles">${gapToNext} bottle${gapToNext !== 1 ? 's' : ''}</span>`;
+        outputHTML = `${packsText} <span class="operator minus">−</span> ${bottlesText}`;
       } else {
         if (basePacks === 0) {
-          output = `${remainder} bottle${remainder !== 1 ? 's' : ''}`;
+          outputHTML = `<span class="extra-bottles plus-bottles">${remainder} bottle${remainder !== 1 ? 's' : ''}</span>`;
         } else {
-          output = `${basePacks} pack${basePacks !== 1 ? 's' : ''} + ${remainder} bottle${remainder !== 1 ? 's' : ''}`;
+          const packsText = `<span class="packs">${basePacks} pack${basePacks !== 1 ? 's' : ''}</span>`;
+          const bottlesText = `<span class="extra-bottles plus-bottles">${remainder} bottle${remainder !== 1 ? 's' : ''}</span>`;
+          outputHTML = `${packsText} <span class="operator plus">+</span> ${bottlesText}`;
         }
       }
 
-      resultDiv.textContent = output;
+      resultDiv.innerHTML = `<span style="font-size: 1.9rem; font-weight: bold;">${outputHTML}</span>`;
     }
 
     document.getElementById('bottles').addEventListener('keypress', function(e) {
